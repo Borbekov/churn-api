@@ -12,5 +12,7 @@ class Settings(BaseSettings):
 
     frontend_dist_path: Path = ROOT / "frontend" / "dist"
 
+    database_path: Path = ROOT / "database" / "database.db"
+
 
 settings = Settings()

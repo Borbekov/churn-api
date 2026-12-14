@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 from app.ml import load_pipeline
 from app.config import settings
-from app.schemas import Customer
+from app.models import Customer
 
 
 def test_load_pipelne(client: TestClient):

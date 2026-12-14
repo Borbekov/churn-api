@@ -8,6 +8,8 @@ from fastapi import FastAPI
 from .routers import health, predict
 from .ml import load_pipeline
 from .config import settings
+from . import models
+from .db import create_db_and_tables
 
 MODEL_PATH = (
     Path(__file__).resolve().parent.parent / "artifacts" / "churn_pipeline.joblib"
@@ -18,6 +20,7 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    create_db_and_tables()
     app.state.pipeline = load_pipeline(settings.pipeline_path)
     yield
 

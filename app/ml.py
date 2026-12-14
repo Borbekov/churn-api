@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
-from .schemas import Customer
+from .models import BaseCustomer
 
 
 def load_pipeline(path: Path) -> Pipeline:
@@ -12,7 +12,7 @@ def load_pipeline(path: Path) -> Pipeline:
     return joblib.load(path)
 
 
-def predict_churn_proba(pipeline: Pipeline, customer: Customer) -> float:
+def predict_churn_proba(pipeline: Pipeline, customer: BaseCustomer) -> float:
     """Return the probability that the customer will churn"""
     df = pd.DataFrame([customer.model_dump()])
     return round(float(pipeline.predict_proba(df)[0, 1]), 4)
